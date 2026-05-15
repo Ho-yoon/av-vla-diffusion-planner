@@ -1,0 +1,29 @@
+# NAVSIM evaluation configuration
+# Requires nuPlan dataset: https://www.nuscenes.org/nuplan
+
+dataset:
+  root: /data/nuplan
+  version: mini       # "mini" for dev, "trainval" for leaderboard
+  split: test
+
+model:
+  checkpoint: outputs/planner_best.pt
+  world_model_checkpoint: outputs/world_model_best.pt
+  vla_backend: claude  # "claude" | "local"
+
+evaluation:
+  n_scenarios: null    # null = all
+  n_samples: 16        # trajectories sampled per scene
+  n_ode_steps: 10
+  batch_size: 1
+
+output:
+  submission_dir: outputs/navsim_submission
+  metrics_file: outputs/navsim_metrics.json
+  visualize: false     # save trajectory visualizations
+
+# NAVSIM metric thresholds
+metrics:
+  ttc_threshold_s: 1.5
+  max_jerk_mps3: 0.5
+  dac_radius_m: 0.5

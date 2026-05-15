@@ -1,0 +1,21 @@
+bev_channels: 4          # use 4 for fast testing; 256 for real BEV
+bev_h: 50
+bev_w: 50
+ego_dim: 4
+action_dim: 3
+h_dim: 128
+z_dim: 16
+kl_beta: 1.0
+free_bits: 1.0
+
+epochs: 20
+lr: 3.0e-4
+batch_size: 4
+seq_len: 8
+
+n_samples: 500           # synthetic samples for testing
+output_dir: outputs
+
+# For real training (nuPlan / CARLA):
+# data_dir: /data/nuplan/sensor
+# dataset: nuplan

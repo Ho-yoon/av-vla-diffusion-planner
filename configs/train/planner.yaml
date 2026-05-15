@@ -1,0 +1,11 @@
+n_waypoints: 12
+context_dim: 64          # use 64 for fast testing; 256 for real
+hidden_dim: 64
+n_layers: 2
+n_steps_infer: 4
+
+epochs: 50
+lr: 1.0e-3
+batch_size: 64
+n_samples: 2000
+output_dir: outputs

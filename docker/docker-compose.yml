@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  av-vla:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: av-vla-diffusion:latest
+    container_name: av_vla_planner
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - CUDA_VISIBLE_DEVICES=0
+    volumes:
+      - ..:/workspace
+      - /data:/data:ro           # dataset mount (read-only)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    stdin_open: true
+    tty: true
+
+  # Optional: CARLA server for Bench2Drive
+  carla:
+    image: carlasim/carla:0.9.15
+    container_name: carla_server
+    ports:
+      - "2000-2002:2000-2002"
+    environment:
+      - DISPLAY=${DISPLAY}
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    profiles:
+      - bench2drive   # only start with: docker compose --profile bench2drive up

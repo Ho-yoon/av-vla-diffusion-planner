@@ -1,0 +1,8 @@
+embed_dim: 256
+action_dim: 3           # [steer, throttle, brake] or [vx, vy, yaw_rate]
+h_dim: 512              # GRU hidden size (deterministic)
+z_dim: 32               # stochastic latent size
+min_std: 0.1
+hidden_dim: 256
+kl_beta: 1.0
+free_bits: 1.0          # minimum KL to avoid posterior collapse

@@ -1,0 +1,27 @@
+# VLA configuration
+reasoning_dim: 512
+device: cpu
+
+# Backend: "claude" | "local"
+backend: claude
+
+# Claude backend
+claude:
+  model: claude-sonnet-4-6
+  max_tokens: 512
+  use_prompt_cache: true       # uses Anthropic prompt caching (~90% cost reduction)
+
+# Local backend
+local:
+  model_id: microsoft/Phi-3-mini-4k-instruct
+  load_in_4bit: true           # requires bitsandbytes
+  max_new_tokens: 256
+
+# Vision encoder
+vision_encoder:
+  backbone: vit_small_patch14_dinov2.lvd142m
+  bev_h: 200
+  bev_w: 200
+  bev_channels: 256
+  pretrained: true
+  freeze_backbone: true

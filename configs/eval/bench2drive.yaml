@@ -1,0 +1,26 @@
+# Bench2Drive (CARLA) evaluation configuration
+# Requires CARLA 0.9.15: https://github.com/Thinklab-SJTU/Bench2Drive
+
+carla:
+  host: localhost
+  port: 2000
+  timeout: 30.0
+  tm_port: 8000
+
+model:
+  checkpoint: outputs/planner_best.pt
+  world_model_checkpoint: outputs/world_model_best.pt
+  vla_backend: claude
+
+routes:
+  file: bench2drive/routes/bench2drive_220.xml  # all 220 official routes
+  # file: bench2drive/routes/bench2drive_debug.xml  # 5 routes for quick test
+  repetitions: 1
+
+ego:
+  target_speed: 6.0    # m/s
+  control_hz: 10       # planning frequency
+
+output:
+  log_dir: outputs/bench2drive_logs
+  metrics_file: outputs/bench2drive_metrics.json

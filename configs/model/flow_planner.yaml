@@ -1,0 +1,23 @@
+n_waypoints: 12
+waypoint_dim: 2          # (x, y) BEV coordinates
+context_dim: 256         # RSSM + VLA fusion dim
+hidden_dim: 512
+time_embed_dim: 64
+n_layers: 4
+n_heads: 4
+
+# Training
+n_steps_train: 1         # rectified flow uses single step (not multi-step like DDPM)
+
+# Inference
+n_steps_infer: 10        # ODE Euler steps (more = better but slower)
+n_samples: 16            # trajectory samples per scene
+
+# Kinematic constraints
+max_speed: 15.0          # m/s
+max_accel: 4.0           # m/s²
+dt: 0.5                  # seconds per waypoint
+
+# Classifier-free guidance
+guidance_scale: 1.5      # 1.0 = no CFG, >1.0 = stronger conditioning
+null_ctx_prob: 0.1       # probability of null context during training (for CFG)
